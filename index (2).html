@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Molla Para Premier League (MPL) — Player Register</title>
+<style>
+:root{--bg:#07111f;--panel:#102239;--panel2:#0a192b;--line:#2b4564;--gold:#ffc857;--green:#31cf91;--red:#ff6875;--muted:#a7bad0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#183653,#07111f 65%);color:#f5f7fb;font:15px Arial,sans-serif}
+header{padding:16px 20px;background:#07111fee;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3}
+h1{font-size:20px;margin:0}h1 span{color:var(--gold)}.muted{color:var(--muted);font-size:12px}
+main{max-width:1450px;margin:auto;padding:18px;display:grid;grid-template-columns:1.3fr .7fr;gap:15px}
+.panel{background:linear-gradient(145deg,#142a43,#0d1c30);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0}
+h2{font-size:16px;color:var(--gold);margin:0 0 12px}
+input,select,textarea{width:100%;background:#071626;color:white;border:1px solid var(--line);border-radius:8px;padding:11px;font-size:14px}
+textarea{min-height:110px;resize:vertical}label{display:block;font-size:12px;color:var(--muted);margin:8px 0 5px}
+button{border:0;border-radius:8px;padding:10px 13px;background:var(--gold);color:#182234;font-weight:800;cursor:pointer}
+button.alt{background:#29435f;color:white}button.green{background:var(--green)}button.red{background:var(--red)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.full{grid-column:1/-1}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.actions button{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 6px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}
+.tablewrap{max-height:390px;overflow:auto}.thumb{width:42px;height:42px;object-fit:cover;border-radius:7px;vertical-align:middle}
+.tag{display:inline-block;padding:4px 7px;border-radius:6px;background:#263f5a;font-size:11px}
+.searchbox{font-size:19px;padding:15px}.playerstage{display:grid;grid-template-columns:220px 1fr;gap:18px;align-items:center;margin-top:15px}
+.photo{height:235px;border:1px dashed #59728e;border-radius:12px;background:#081626;display:grid;place-items:center;color:var(--muted);overflow:hidden;text-align:center}.photo img{width:100%;height:100%;object-fit:cover}
+.big{font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.05}.gold{color:var(--gold)}.bid{font-size:38px;font-weight:900;color:var(--gold)}
+.teamgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.team{padding:10px;background:#081a2c;border:1px solid var(--line);border-radius:9px}.team b{display:block}.team span{color:var(--green);font-weight:bold}
+#screen{display:none;min-height:100vh;padding:3vw}.screenTop{display:flex;justify-content:space-between;color:var(--muted);letter-spacing:2px;font-weight:bold}.screenMain{display:grid;grid-template-columns:.9fr 1.1fr;gap:4vw;align-items:center;max-width:1500px;margin:5vh auto}.screenPhoto{height:min(60vh,590px);border-radius:20px;overflow:hidden;background:#10243c;border:2px solid #45617e;display:grid;place-items:center;color:#91a9c5;font-size:25px}.screenPhoto img{width:100%;height:100%;object-fit:cover}.screenName{font-size:clamp(42px,7vw,100px);font-weight:900;line-height:.98}.screenBase{font-size:clamp(22px,3vw,34px);color:#afc1d7;margin:24px 0}.screenBid{font-size:clamp(60px,9vw,130px);font-weight:900;color:var(--gold)}.screenStatus{font-size:clamp(25px,4vw,45px);font-weight:900;color:var(--green);margin-top:16px}
+#screenTeams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:1500px;margin:25px auto}.sTeam{background:#10243b;border:1px solid var(--line);padding:12px;border-radius:10px}.sTeam strong{display:block}.sTeam span{font-size:22px;color:var(--green);font-weight:bold}
+@media(max-width:850px){main{grid-template-columns:1fr}.playerstage{grid-template-columns:1fr}.photo{height:210px}.screenMain{grid-template-columns:1fr}.screenPhoto{height:38vh}#screenTeams{grid-template-columns:repeat(2,1fr)}}
+#soldFx{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:rgba(4,12,24,.88);overflow:hidden;text-align:center}
+#soldFx i{opacity:0;position:absolute;top:-20px;width:12px;height:18px;animation:fall linear infinite}
+.soldCard{position:relative;z-index:1;padding:2vw}.soldStamp{font-size:clamp(90px,18vw,260px);font-weight:900;color:#2fd092;transform:rotate(-6deg);animation:stamp .6s 1s cubic-bezier(.2,1.6,.4,1) both}
+.soldName{font-size:clamp(34px,5vw,76px);font-weight:900;color:#fff;animation:rise .5s 1.5s both}.soldTeam{font-size:clamp(40px,6vw,90px);font-weight:900;color:#ffc857;animation:rise .5s 1.8s both}.soldPts{font-size:clamp(30px,4vw,60px);font-weight:900;color:#fff;animation:rise .5s 2.1s both}
+@keyframes stamp{from{opacity:0;transform:scale(4) rotate(-25deg)}to{opacity:1;transform:scale(1) rotate(-6deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.hammer{position:absolute;z-index:2;width:min(34vw,420px);left:50%;top:8%;transform-origin:50% 95%;animation:hit 1.5s ease-in both;pointer-events:none}
+.bang{position:absolute;left:50%;top:45%;width:80px;height:80px;margin:-40px;border:8px solid #ffc857;border-radius:50%;opacity:0;animation:bang .7s .9s ease-out}
+@keyframes hit{0%{opacity:1;transform:translateX(-50%) rotate(45deg)}35%{transform:translateX(-50%) rotate(65deg)}60%{opacity:1;transform:translateX(-50%) rotate(-55deg)}75%{opacity:1;transform:translateX(-50%) rotate(-35deg)}100%{opacity:0;transform:translateX(-50%) rotate(-35deg)}}
+@keyframes bang{from{opacity:1;transform:scale(.3)}to{opacity:0;transform:scale(12)}}
+.face{font-size:clamp(100px,16vw,220px);line-height:1.1;animation:shake .7s 2 both}.unsoldStamp{font-size:clamp(80px,14vw,200px);font-weight:900;color:#ff6673;animation:stamp .6s .3s cubic-bezier(.2,1.6,.4,1) both}.unsoldFx .soldName{animation-delay:.8s}
+@keyframes shake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-30px) rotate(-10deg)}75%{transform:translateX(30px) rotate(10deg)}}
+@keyframes fall{0%{opacity:1}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
+</style></head>
+<body>
+<header id="head"><div><h1>🏏 MOLLA PARA <span>PREMIER LEAGUE (MPL)</span></h1><div class="muted">PLAYER REGISTER FIRST • PHOTO STORAGE: INDEXEDDB • UP TO 55+ PLAYERS</div></div><div class="row" style="max-width:430px"><button class="alt" onclick="openScreen()">Open Projector Display ↗</button><button class="alt" onclick="optimizePhotos()">Optimize Photos</button><button class="alt" onclick="backup()">Backup</button><button class="alt" onclick="publishFile()">Publish data.js</button><button class="green" id="liveBtn" onclick="goLive()" hidden>Go Live</button></div></header>
+<div id="control">
+<main>
+<section class="panel">
+<h2>① PLAYER LIST — আগে থেকেই সব খেলোয়াড় যোগ করো</h2>
+<p class="muted">এখানে Player-এর নাম, Base Price ও ছবি একবার Save করে রাখবে। Auction-এর দিন এই অংশে আর কাজ করতে হবে না—শুধু নিচের Search ব্যবহার করবে।</p>
+<div class="grid2">
+<div><label>Player Name</label><input id="newName" placeholder="যেমন: Rahul Das"></div>
+<div><label>Base Price (Points)</label><input id="newBase" type="number" min="1" value="50"></div>
+<div class="full"><label>Player Photo</label><input id="newPhoto" type="file" accept="image/*"></div>
+</div>
+<div class="actions"><button onclick="addPlayer()">Save Player to List</button><button class="alt" onclick="clearForm()">Clear</button></div>
+
+</section>
+<aside class="panel">
+<h2>② TEAM SETTINGS</h2>
+<p class="muted">এখনই ৮টি Team-এর নাম, Budget ও squad limit সেট করে Save করো।</p>
+<div id="teamSettings"></div>
+<label>প্রতি Team-এর Budget (Points)</label><input id="budget" type="number" value="10000">
+<label>প্রতি Team সর্বোচ্চ Player</label><input id="maxPlayers" type="number" value="7">
+<div class="actions"><button onclick="saveSettings()">Save Team Settings</button></div>
+<h2 style="margin-top:22px">③ AUCTION DAY</h2>
+<div class="muted">Player List তৈরি হয়ে গেলে Auction mode-এ যাও। Search করলে Player-এর Photo, নাম ও Base Price Projector-এ দেখা যাবে।</div>
+<div class="actions"><button class="green" onclick="goAuction()">Open Auction Control</button></div>
+</aside>
+<section class="panel full">
+<div class="row"><div><h2>Saved Player List (<span id="count">0</span>)</h2><div class="muted">ছবি, নাম বা Base Price পরে Edit করা যাবে।</div></div><button class="alt" onclick="backup()">Download Full Backup</button><button class="alt" onclick="document.getElementById('restore').click()">Restore Backup</button><input id="restore" type="file" accept=".json" hidden onchange="restoreBackup(event)"></div>
+<label>Filter saved players</label><input id="filter" placeholder="নাম লিখে খুঁজুন..." oninput="renderRoster()">
+<div class="tablewrap"><table><thead><tr><th>Photo</th><th>Player Name</th><th>Base</th><th>Actions</th></tr></thead><tbody id="roster"></tbody></table></div>
+</section>
+</main></div>
+<div id="auction" style="display:none"><main>
+<section class="panel">
+<h2>AUCTION CONTROL — শুধু Player Name Search করো</h2>
+<input id="auctionSearch" class="searchbox" list="playersList" placeholder="এখানে Player-এর নাম টাইপ করো..." oninput="searchPlayer()"><datalist id="playersList"></datalist>
+<div class="playerstage"><div class="photo" id="aPhoto">Player Photo</div><div><div class="big" id="aName">SEARCH PLAYER NAME</div><div class="screenBase">BASE PRICE: <b class="gold" id="aBase">—</b> POINTS</div><div class="muted" id="aInfo">Search an existing player from your saved list.</div></div></div>
+<div class="panel" style="margin-top:16px;background:#09192a"><h2>LIVE BID</h2><div class="grid2"><div><label>Team</label><select id="bidTeam"></select></div><div><label>Bid Points</label><input id="bidAmount" type="number" min="1"></div></div><div class="bid" id="bidShown">—</div><div class="actions"><button class="alt" id="bidDown" onclick="stepBid(-1)">−10</button><button class="alt" id="bidUp" onclick="stepBid(1)">+10</button><button onclick="updateBid()">Update Bid</button><button class="green" onclick="sold()">SOLD</button><button class="red" onclick="unsold()">UNSOLD</button><button class="alt" onclick="reAuction()">Re-Auction</button></div></div>
+</section>
+<aside class="panel"><h2>TEAM BUDGETS & SQUADS</h2><div class="teamgrid" id="teamCards"></div><h2 style="margin-top:20px">SOLD PLAYERS — FINAL RECORD</h2><div class="tablewrap"><table><thead><tr><th>Player</th><th>Team</th><th>Pts</th></tr></thead><tbody id="sales"></tbody></table></div>
+<h2 style="margin-top:20px">TEAM-WISE FINAL SQUAD</h2>
+<label>Select a team to view its purchased players</label><select id="squadTeam" onchange="renderSquad()"></select>
+<div id="squadSummary" class="muted" style="margin:9px 0"></div>
+<div class="tablewrap"><table><thead><tr><th>#</th><th>Player</th><th>Price</th></tr></thead><tbody id="squadRows"></tbody></table></div>
+<div class="actions"><button class="alt" onclick="exportSquads()">Download All Team Squads (CSV)</button><button class="alt" onclick="printSquad()">Print Selected Team</button></div>
+<div class="actions"><button class="alt" onclick="undo()">Undo Last Sale</button><button class="alt" onclick="backRegister()">Back to Player List</button></div></aside>
+</main></div>
+<div id="screen"><div class="screenTop"><span>🏏 MOLLA PARA PREMIER LEAGUE (MPL)</span><span>LIVE PLAYER AUCTION</span></div><div class="screenMain"><div class="screenPhoto" id="sPhoto">PLAYER PHOTO</div><div><div class="screenName" id="sName">WELCOME TO THE AUCTION</div><div class="screenBase">BASE PRICE: <b id="sBase">—</b> POINTS</div><div class="screenBid" id="sBid">—</div><div class="screenStatus" id="sStatus">AUCTION STARTING SOON</div></div></div><div id="screenTeams"></div>
+<div style="max-width:1500px;margin:28px auto">
+<h2 style="color:#ffc857">TEAM SQUAD VIEW</h2>
+<label style="color:#a7bad0">Choose a team to show its purchased players</label>
+<select id="screenSquadTeam" onchange="renderScreenSquad()" style="max-width:420px;background:#10243b;color:white;border:1px solid #45617e;padding:12px;border-radius:8px"></select>
+<div id="screenSquadTitle" style="font-size:clamp(24px,4vw,42px);font-weight:900;margin:18px 0 8px"></div>
+<div id="screenSquadPlayers" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px"></div>
+</div></div>
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script>
+const KEY="paraAuctionRegisterV3", CH="paraAuctionV3";
+let data={budget:10000,maxPlayers:7,teams:Array.from({length:8},(_,i)=>({name:"Team "+(i+1),budget:10000,players:[]})),players:[],current:null,bid:0,bidTeam:0,history:[]};
+const $=id=>document.getElementById(id);let bc=("BroadcastChannel"in window)?new BroadcastChannel(CH):null;
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+let dbPromise=null, photoUrls={};
+function openPhotoDB(){if(dbPromise)return dbPromise;dbPromise=new Promise((resolve,reject)=>{let req=indexedDB.open("MPL_PhotoStore",1);req.onupgradeneeded=()=>{let db=req.result;if(!db.objectStoreNames.contains("photos"))db.createObjectStore("photos",{keyPath:"id"})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});return dbPromise}
+async function putPhoto(id,blob){let db=await openPhotoDB();return new Promise((resolve,reject)=>{let tx=db.transaction("photos","readwrite");tx.objectStore("photos").put({id,blob});tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function getPhoto(id){if(!id)return null;let db=await openPhotoDB();return new Promise((resolve,reject)=>{let tx=db.transaction("photos","readonly"),r=tx.objectStore("photos").get(id);r.onsuccess=()=>resolve(r.result?.blob||null);r.onerror=()=>reject(r.error)})}
+async function deletePhoto(id){if(!id)return;let db=await openPhotoDB();return new Promise(resolve=>{let tx=db.transaction("photos","readwrite");tx.objectStore("photos").delete(id);tx.oncomplete=resolve;tx.onerror=resolve})}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert("Player information save হয়নি। Backup নাও এবং Browser data clear কোরো না।")}if(bc)bc.postMessage(data);pushLive();renderAll()}
+async function load(){try{let x=JSON.parse(localStorage.getItem(KEY))||window.MPL_SEED;if(x&&Array.isArray(x.players)&&x.teams?.length===8){data=x;data.budget=Number(data.budget)||10000;data.teams.forEach(t=>{let spent=(t.players||[]).reduce((sum,id)=>sum+(Number(data.players.find(p=>p.id===id)?.soldPrice)||0),0);t.budget=Math.max(0,data.budget-spent)});await openPhotoDB();for(let p of data.players){if(p.photo?.startsWith("data:")&&!p.photoKey){let blob=await (await fetch(p.photo)).blob();p.photoKey=p.id;await putPhoto(p.photoKey,blob);delete p.photo}}localStorage.setItem(KEY,JSON.stringify(data))}}catch(e){console.error("MPL load/migration",e)}}
+function fileToBlob(file){return new Promise((resolve,reject)=>{if(!file)return resolve(null);let r=new FileReader();r.onerror=()=>reject(r.error);r.onload=()=>{let im=new Image();im.onerror=()=>reject(new Error("ছবি পড়া যায়নি"));im.onload=()=>{let c=document.createElement("canvas"),scale=Math.min(1,720/Math.max(im.width,im.height));c.width=Math.max(1,Math.round(im.width*scale));c.height=Math.max(1,Math.round(im.height*scale));c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?resolve(b):reject(new Error("ছবি optimize হয়নি")),"image/jpeg",.78)};im.src=r.result};r.readAsDataURL(file)})}
+async function attachPhoto(el,p){if(!el||!p)return;let key=p.photoKey;if(!key&&p.photo){el.innerHTML=`<img src="${p.photo}">`;return}if(!key){el.textContent="—";return}try{let blob=await getPhoto(key);if(!blob){let src=remotePhotos[p.id]||window.MPL_PHOTOS?.[p.id];if(src)el.innerHTML=`<img src="${src}">`;return}let old=photoUrls[el.id];if(old)URL.revokeObjectURL(old);let u=URL.createObjectURL(blob);photoUrls[el.id]=u;el.innerHTML=`<img src="${u}">`}catch(e){console.warn(e)}}
+async function addPlayer(){let name=$("newName").value.trim(),base=Number($("newBase").value),file=$("newPhoto").files[0];if(!name||base<1)return alert("Player name ও Base Price দাও।");if(data.players.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert("এই নামের Player আগে থেকেই আছে। Edit ব্যবহার করো।");try{let p={id:Date.now()+"_"+Math.random(),name,base,status:"READY"};if(file){p.photoKey=p.id;await putPhoto(p.photoKey,await fileToBlob(file))}data.players.push(p);$("newName").value="";$("newPhoto").value="";persist();$("newName").focus()}catch(e){alert("ছবি Save হয়নি। অন্য ছোট ছবি দিয়ে চেষ্টা করো। Player List আগের মতো আছে।")}}
+function clearForm(){$("newName").value="";$("newBase").value=50;$("newPhoto").value=""}
+async function editPlayer(id){let p=data.players.find(x=>x.id===id);if(!p)return;let n=prompt("Player name:",p.name);if(n===null)return;let b=prompt("Base price:",p.base);if(b===null)return;if(!n.trim()||Number(b)<1)return alert("Invalid name or base price.");let f=document.createElement("input");f.type="file";f.accept="image/*";f.onchange=async()=>{try{if(f.files[0]){await putPhoto(p.id,await fileToBlob(f.files[0]));p.photoKey=p.id;delete p.photo}p.name=n.trim();p.base=Number(b);persist()}catch(e){alert("Photo update হয়নি। আগের তথ্য রাখা হয়েছে।")}};if(confirm("Photo-ও পরিবর্তন করবে? OK = choose new photo, Cancel = keep existing photo"))f.click();else{p.name=n.trim();p.base=Number(b);persist()}}
+async function deletePlayer(id){let p=data.players.find(x=>x.id===id);if(p?.status==="SOLD")return alert("আগে sale Undo করতে হবে।");if(confirm("এই Player delete করবে?")){data.players=data.players.filter(x=>x.id!==id);persist();await deletePhoto(p?.photoKey||p?.id)}}
+function renderRoster(){let q=($("filter")?.value||"").toLowerCase();$("count").textContent=data.players.length;let ps=data.players.filter(p=>p.name.toLowerCase().includes(q));$("roster").innerHTML=ps.map(p=>`<tr><td><span id="thumb_${p.id}" class="thumb">${p.photo?`<img class="thumb" src="${p.photo}">`:"—"}</span></td><td>${esc(p.name)}</td><td>${p.base}</td><td><button class="alt" onclick="editPlayer('${p.id}')">Edit</button> <button class="red" onclick="deletePlayer('${p.id}')">Delete</button></td></tr>`).join("")||'<tr><td colspan="4">এখনও কোনো Player যোগ করা হয়নি।</td></tr>';ps.forEach(p=>{if(p.photoKey)attachPhoto($("thumb_"+p.id),p)})}
+function renderTeamsSettings(){$("teamSettings").innerHTML=data.teams.map((t,i)=>`<label>Team ${i+1} Name</label><input id="team${i}" value="${esc(t.name)}">`).join("");$("budget").value=data.budget;$("maxPlayers").value=data.maxPlayers}
+function saveSettings(){let b=Number($("budget").value),m=Number($("maxPlayers").value);if(b<1||m<1)return alert("Budget এবং player limit 1 বা তার বেশি হতে হবে।");data.budget=b;data.maxPlayers=m;data.teams.forEach((t,i)=>{t.name=$("team"+i).value.trim()||"Team "+(i+1);if(t.players.length===0)t.budget=b});persist();alert("Team settings saved.")}
+function renderAuction(){let p=data.players.find(x=>x.id===data.current);$("bidDown").textContent="−"+bidStep();$("bidUp").textContent="+"+bidStep();$("playersList").innerHTML=data.players.map(x=>`<option value="${esc(x.name)}"></option>`).join("");$("aName").textContent=p?.name||"SEARCH PLAYER NAME";$("aBase").textContent=p?p.base:"—";$("aPhoto").innerHTML=p?.photo?`<img src="${p.photo}">`:"Player Photo";if(p?.photoKey)attachPhoto($("aPhoto"),p);$("aInfo").textContent=p?(p.status==="SOLD"?`SOLD to ${data.teams[p.soldTo]?.name} for ${p.soldPrice} pts`:p.status==="UNSOLD"?"UNSOLD":"Ready for bidding"):"শুধু Saved Player List-এর নাম Search করো।";$("bidShown").textContent=data.bid?data.bid+" pts":"—";$("bidAmount").value=data.bid||p?.base||"";$("bidTeam").innerHTML=data.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");$("bidTeam").value=data.bidTeam;$("teamCards").innerHTML=data.teams.map(t=>`<div class="team"><b>${esc(t.name)} (${t.players.length}/${data.maxPlayers})</b><span>${t.budget} / ${data.budget} pts left</span></div>`).join("");$("sales").innerHTML=data.players.filter(x=>x.status==="SOLD").map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(data.teams[x.soldTo]?.name)}</td><td>${x.soldPrice}</td></tr>`).join("")||'<tr><td colspan="3">No sales yet</td></tr>';
+let sel=$("squadTeam"),oldTeam=sel.value;sel.innerHTML=data.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");sel.value=oldTeam!==""?oldTeam:"0";renderSquad();renderScreen()}
+let seenPlayer=null,seenStatus=null,soldTimer=null;
+function soldEffect(p){let id=p?.id??null,st=p?.status??null,same=id!==null&&id===seenPlayer&&seenStatus!==st,justSold=same&&st==="SOLD",justUnsold=same&&st==="UNSOLD",gone=id!==seenPlayer||st!==seenStatus;seenPlayer=id;seenStatus=st;if(gone){clearTimeout(soldTimer);$("soldFx")?.remove()}if(justUnsold)return unsoldEffect(p);if(!justSold)return;
+let box=document.createElement("div");box.id="soldFx";let colors=["#ffc857","#2fd092","#ff6673","#4db8ff","#ffffff"];
+for(let i=0;i<120;i++){let c=document.createElement("i");c.style.cssText=`left:${Math.random()*100}%;background:${colors[i%5]};animation-delay:${Math.random()*1.5}s;animation-duration:${2+Math.random()*2}s`;box.appendChild(c)}
+let card=document.createElement("div");card.className="soldCard";for(let [cls,text] of [["soldStamp","SOLD!"],["soldName",p.name],["soldTeam",data.teams[p.soldTo]?.name],["soldPts",p.soldPrice+" POINTS"]]){let d=document.createElement("div");d.className=cls;d.textContent=text;card.appendChild(d)}
+box.appendChild(card);box.insertAdjacentHTML("beforeend",'<svg class="hammer" viewBox="0 0 200 200"><g fill="#b9772f" stroke="#ffd58a" stroke-width="4"><rect x="92" y="60" width="16" height="130" rx="8"/><rect x="45" y="22" width="110" height="56" rx="10"/><rect x="62" y="22" width="12" height="56"/><rect x="126" y="22" width="12" height="56"/></g></svg><div class="bang"></div>');$("screen").appendChild(box);soldTimer=setTimeout(()=>box.remove(),6000)}
+function unsoldEffect(p){let box=document.createElement("div");box.id="soldFx";box.className="unsoldFx";let card=document.createElement("div");card.className="soldCard";for(let [cls,text] of [["face","😞"],["unsoldStamp","UNSOLD"],["soldName",p.name]]){let d=document.createElement("div");d.className=cls;d.textContent=text;card.appendChild(d)}box.appendChild(card);$("screen").appendChild(box);soldTimer=setTimeout(()=>box.remove(),5000)}
+function renderScreen(){let p=data.players.find(x=>x.id===data.current);soldEffect(p);$("sName").textContent=p?.name||"WELCOME TO THE AUCTION";$("sBase").textContent=p?p.base:"—";$("sBid").textContent=data.bid?data.bid+" POINTS":"—";$("sPhoto").innerHTML=p?.photo?`<img src="${p.photo}">`:"PLAYER PHOTO";if(p?.photoKey)attachPhoto($("sPhoto"),p);$("sStatus").textContent=p?.status==="SOLD"?`SOLD TO ${data.teams[p.soldTo]?.name} • ${p.soldPrice} POINTS`:p?.status==="UNSOLD"?"UNSOLD":p?"BIDDING OPEN":"AUCTION STARTING SOON";$("screenTeams").innerHTML=data.teams.map(t=>`<div class="sTeam"><strong>${esc(t.name)} • ${t.players.length}/${data.maxPlayers}</strong><span>${t.budget} / ${data.budget} pts</span></div>`).join("");
+let ss=$("screenSquadTeam");if(ss){let prev=ss.value;ss.innerHTML=data.teams.map((t,i)=>`<option value="${i}">${esc(t.name)}</option>`).join("");ss.value=prev!==""?prev:"0";renderScreenSquad()}}
+function renderScreenSquad(){let i=Number($("screenSquadTeam")?.value||0),t=data.teams[i];if(!t)return;let ps=t.players.map(id=>data.players.find(p=>p.id===id)).filter(Boolean);$("screenSquadTitle").textContent=`${t.name} — ${ps.length}/${data.maxPlayers} Players • ${t.budget} Points Left`;$("screenSquadPlayers").innerHTML=ps.map((p,n)=>`<div class="sTeam"><strong>${n+1}. ${esc(p.name)}</strong><span>${p.soldPrice} pts</span></div>`).join("")||'<div class="sTeam">No players purchased yet.</div>'}
+function renderAll(){renderRoster();renderTeamsSettings();renderAuction()}
+function goAuction(){if(!data.players.length)return alert("Auction-এর আগে Player List তৈরি করো।");$("control").style.display="none";$("auction").style.display="block";renderAuction()}
+function backRegister(){$("auction").style.display="none";$("control").style.display="block"}
+function searchPlayer(){let v=$("auctionSearch").value.trim().toLowerCase(),p=data.players.find(x=>x.name.toLowerCase()===v);if(!p)return;data.current=p.id;data.bid=p.base;data.bidTeam=0;persist()}
+function updateBid(){let p=data.players.find(x=>x.id===data.current),v=Number($("bidAmount").value),ti=Number($("bidTeam").value);if(!p)return alert("প্রথমে Player Search করো।");if(p.status==="SOLD"||p.status==="UNSOLD")return alert("এই Player-এর auction শেষ।");let t=data.teams[ti];if(v<p.base||v>t.budget||t.players.length>=data.maxPlayers)return alert("Bid Base Price-এর কম, Budget-এর বেশি, অথবা Squad limit পূর্ণ।");data.bid=v;data.bidTeam=ti;persist()}
+function bidStep(){let b=Number(data.players.find(x=>x.id===data.current)?.base)||0;return b>=500?200:b>=300?100:b>=200?50:10}
+function stepBid(dir){$("bidAmount").value=Math.max(1,Number($("bidAmount").value||data.bid)+dir*bidStep());updateBid()}
+function sold(){let p=data.players.find(x=>x.id===data.current);if(!p||!data.bid)return alert("Player Search করে valid bid দাও।");let t=data.teams[data.bidTeam];if(p.status==="SOLD"||p.status==="UNSOLD"||data.bid>t.budget||t.players.length>=data.maxPlayers)return alert("এই Team এই Player কিনতে পারবে না।");data.history.push({id:p.id,team:data.bidTeam,price:data.bid});t.budget-=data.bid;t.players.push(p.id);p.status="SOLD";p.soldTo=data.bidTeam;p.soldPrice=data.bid;persist()}
+function unsold(){let p=data.players.find(x=>x.id===data.current);if(!p)return alert("Player Search করো।");if(p.status==="SOLD")return alert("Player sold হয়ে গেছে।");p.status="UNSOLD";data.bid=0;persist()}
+function reAuction(){let p=data.players.find(x=>x.id===data.current);if(!p||p.status!=="UNSOLD")return alert("আগে একটা UNSOLD Player Search করো।");p.status="READY";data.bid=p.base;data.bidTeam=0;persist()}
+function undo(){let h=data.history.pop();if(!h)return alert("Undo করার মতো sale নেই।");let p=data.players.find(x=>x.id===h.id),t=data.teams[h.team];t.budget+=h.price;t.players=t.players.filter(x=>x!==h.id);p.status="READY";delete p.soldTo;delete p.soldPrice;data.current=p.id;data.bid=h.price;data.bidTeam=h.team;persist()}
+function renderSquad(){
+ let i=Number($("squadTeam")?.value||0),t=data.teams[i];if(!t)return;
+ let players=t.players.map(id=>data.players.find(p=>p.id===id)).filter(Boolean);
+ let spent=players.reduce((sum,p)=>sum+(Number(p.soldPrice)||0),0);
+ $("squadSummary").textContent=`${t.name} • ${players.length}/${data.maxPlayers} players • Spent: ${spent} pts • Remaining: ${t.budget} pts`;
+ $("squadRows").innerHTML=players.map((p,n)=>`<tr><td>${n+1}</td><td>${esc(p.name)}</td><td>${p.soldPrice} pts</td></tr>`).join("")||'<tr><td colspan="3">এই Team এখনও কোনো Player কেনেনি।</td></tr>';
+}
+function exportSquads(){
+ let rows=["Team,Player,Purchase Price,Players in Team,Points Spent,Points Remaining"];
+ data.teams.forEach(t=>{let ps=t.players.map(id=>data.players.find(p=>p.id===id)).filter(Boolean),spent=ps.reduce((s,p)=>s+(Number(p.soldPrice)||0),0);
+ if(!ps.length)rows.push(`"${t.name.replace(/"/g,'""')}",,,0,0,${t.budget}`);
+ ps.forEach(p=>rows.push(`"${t.name.replace(/"/g,'""')}","${p.name.replace(/"/g,'""')}",${p.soldPrice},${ps.length},${spent},${t.budget}`));
+ });
+ dl("MPL-final-team-squads.csv",rows.join("\n"));
+}
+function printSquad(){
+ let i=Number($("squadTeam")?.value||0),t=data.teams[i],ps=t.players.map(id=>data.players.find(p=>p.id===id)).filter(Boolean),spent=ps.reduce((s,p)=>s+(Number(p.soldPrice)||0),0);
+ let w=window.open("","_blank");if(!w)return alert("Print window খুলতে Pop-ups Allow করো।");
+ w.document.write(`<html><head><title>${esc(t.name)} Final Squad</title><style>body{font-family:Arial;padding:28px}h1{margin-bottom:5px}table{border-collapse:collapse;width:100%;margin-top:20px}td,th{border:1px solid #888;padding:10px;text-align:left}</style></head><body><h1>${esc(t.name)} — Final Squad</h1><p>Players: ${ps.length}/${data.maxPlayers} | Points Spent: ${spent} | Points Remaining: ${t.budget}</p><table><tr><th>#</th><th>Player</th><th>Price</th></tr>${ps.map((p,n)=>`<tr><td>${n+1}</td><td>${esc(p.name)}</td><td>${p.soldPrice}</td></tr>`).join("")}</table><script>window.print()<\/script></body></html>`);w.document.close();
+}
+function openScreen(){let w=window.open(location.href.split("#")[0]+"#projector","paraAuctionProjector");if(!w)alert("Browser-এ pop-ups Allow করে আবার চাপো।")}
+function dl(name,content){let a=document.createElement("a"),u=URL.createObjectURL(new Blob([content],{type:"application/octet-stream"}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+async function optimizePhotos(){
+ try{await openPhotoDB();for(let p of data.players){if(p.photo?.startsWith("data:")&&!p.photoKey){let blob=await (await fetch(p.photo)).blob();p.photoKey=p.id;await putPhoto(p.photoKey,blob);delete p.photo}}localStorage.setItem(KEY,JSON.stringify(data));alert("ছবি IndexedDB-তে সংরক্ষণ করা হয়েছে। এখন Backup Download করে রাখো।");renderAll()}catch(e){alert("Photo migration হয়নি। Browser data clear কোরো না; Backup থাকলে সেটি নিরাপদে রাখো।")}
+}
+async function blobToDataURL(blob){return new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
+async function backup(){try{let out=JSON.parse(JSON.stringify(data));for(let p of out.players){let original=data.players.find(x=>x.id===p.id);if(original?.photoKey){let b=await getPhoto(original.photoKey);if(b)p.photo=await blobToDataURL(b)}else if(original?.photo)p.photo=original.photo;delete p.photoKey}dl("MPL-auction-backup.json",JSON.stringify(out))}catch(e){alert("Backup তৈরি হয়নি। আবার চেষ্টা করো।")}}
+function restoreBackup(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=async()=>{try{let x=JSON.parse(r.result);if(x.teams?.length!==8||!Array.isArray(x.players))throw 0;await openPhotoDB();for(let p of x.players){if(p.photo?.startsWith("data:")){let blob=await (await fetch(p.photo)).blob();p.photoKey=p.id;await putPhoto(p.photoKey,blob);delete p.photo}}data=x;persist();alert("Backup restored. Player photos are stored separately.")}catch(_){alert("Backup file ঠিক নয় বা restore হয়নি।")}};r.readAsText(f)}
+let db=null,isAdmin=false,remotePhotos={};
+const hash=location.hash, online=location.protocol.startsWith("http");
+const projector=hash==="#projector", viewer=online&&!projector&&hash!=="#admin";
+const safe=id=>String(id).replace(/[.#$\[\]\/]/g,"_");
+function loadScript(src){return new Promise((ok,no)=>{let s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s)})}
+async function initLive(){if(!online||!window.FIREBASE_CONFIG||projector)return;try{
+ const base="https://www.gstatic.com/firebasejs/10.12.5/firebase-";
+ for(const m of ["app","auth","database"])await loadScript(base+m+"-compat.js");
+ firebase.initializeApp(window.FIREBASE_CONFIG);db=firebase.database();
+ if(viewer){
+  db.ref("mpl/photos").on("value",s=>{let v=s.val()||{};remotePhotos={};data.players.forEach(p=>{if(v[safe(p.id)])remotePhotos[p.id]=v[safe(p.id)]});remotePhotos.raw=v;renderScreen()});
+  db.ref("mpl/state").on("value",s=>{if(!s.val())return;data=JSON.parse(s.val());let v=remotePhotos.raw||{};data.players.forEach(p=>{if(v[safe(p.id)])remotePhotos[p.id]=v[safe(p.id)]});renderScreen()});
+ }else $("liveBtn").hidden=false;
+}catch(e){console.warn("Live sync unavailable",e)}}
+async function goLive(){try{
+ const email=prompt("Admin email:");if(!email)return;const pass=prompt("Password:");if(!pass)return;
+ await firebase.auth().signInWithEmailAndPassword(email,pass);
+ const remote=(await db.ref("mpl/state").get()).val();
+ if(remote&&!confirm("Online-e age theke data ache.\nOK = ei device-er data upload hobe\nCancel = online data ei device-e ashbe")){data=JSON.parse(remote)}
+ isAdmin=true;$("liveBtn").textContent="● LIVE";persist()
+}catch(e){alert("Login hoyni: "+e.message)}}
+async function pushLive(){if(!isAdmin||!db)return;try{
+ db.ref("mpl/state").set(JSON.stringify(data)).catch(e=>alert("Live update hoyni: "+e.message));
+ // notun/bodlano photo gulo online-e pathao
+ for(const p of data.players){if(!p.photoKey)continue;const b=await getPhoto(p.photoKey);if(!b)continue;const url=await blobToDataURL(b);if(remotePhotos[p.id]!==url){remotePhotos[p.id]=url;await db.ref("mpl/photos/"+safe(p.id)).set(url)}}
+}catch(e){console.warn(e)}}
+async function publishFile(){try{let out=JSON.parse(JSON.stringify(data));for(let p of out.players){if(p.photoKey){let b=await getPhoto(p.photoKey);if(b)p.photo=await blobToDataURL(b);delete p.photoKey}}
+ dl("data.js","window.MPL_SEED="+JSON.stringify(out)+";\nwindow.MPL_PHOTOS="+JSON.stringify(window.MPL_PHOTOS||{})+";\n")}catch(e){alert("data.js toiri hoyni.")}}
+function showScreen(){$("head").style.display="none";$("control").style.display="none";$("auction").style.display="none";$("screen").style.display="block";document.body.style.background="radial-gradient(ellipse at top,#1b385a,#06101d 65%)"}
+async function initMPL(){
+ if(viewer){showScreen();data=window.MPL_SEED||data;renderScreen();await initLive()}
+ else{await load();renderAll();
+  if(projector){showScreen();if(bc)bc.onmessage=e=>{if(e.data){data=e.data;renderScreen()}};setInterval(()=>{try{let x=JSON.parse(localStorage.getItem(KEY));if(x){data=x;renderScreen()}}catch(e){}},800)}
+  else{if(bc)bc.onmessage=e=>{if(e.data){data=e.data;renderAll()}};await initLive()}}
+ if(online&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")
+}
+initMPL();
+</script></body></html>
